@@ -14,61 +14,77 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header>
-      <div class="container nav">
+    <header class="site-header">
+      <div class="container header-inner">
         <a class="brand" href="index.html">
-          <span class="brand-icon">
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M 2,6.5 V 2 H 6.5 M 17.5,2 H 22 V 6.5 M 22,17.5 V 22 H 17.5 M 6.5,22 H 2 V 17.5
-                     M 10.5,6.8 H 7.2 L 4.3,12 L 7.2,17.2 H 10.5
-                     M 13.5,6.8 H 16.8 L 19.7,12 L 16.8,17.2 H 13.5"
-                stroke="#3B82F6"
-                stroke-width="2"
-                stroke-linejoin="miter"
-                stroke-linecap="square"
-              />
-              <polygon points="12,6.2 15.1,12 12,17.8 8.9,12" fill="#10B981" />
-            </svg>
-          </span>
+          <img src="favicon.svg" alt="dtscan logo" />
           <span>dtscan</span>
         </a>
 
-        <nav class="nav-links">
-          <a href="#features"
-            ><span data-lang="en">Features</span
-            ><span data-lang="el">Χαρακτηριστικά</span></a
-          >
-          <a href="#faq"
-            ><span data-lang="en">FAQ</span
-            ><span data-lang="el">Συχνές Ερωτήσεις</span></a
-          >
-          <a href="#support"
-            ><span data-lang="en">Support</span
-            ><span data-lang="el">Υποστήριξη</span></a
-          >
-          <a href="privacy.html"
-            ><span data-lang="en">Privacy Policy</span
-            ><span data-lang="el">Πολιτική Απορρήτου</span></a
-          >
-        </nav>
+        <button
+          id="menuToggle"
+          class="menu-toggle"
+          type="button"
+          aria-label="Menu"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
 
-        <div class="controls">
-          <button class="pill-btn" id="langToggle" type="button">ΕΛ</button>
-          <button
-            class="pill-btn"
-            id="themeToggle"
-            type="button"
-            aria-label="Toggle theme"
-          >
-            ☀ / ☾
-          </button>
+        <div class="nav-menu" id="navMenu">
+          <nav class="nav-links">
+            <a href="#features">
+              <span data-lang="en">Features</span>
+              <span data-lang="el">Χαρακτηριστικά</span>
+            </a>
+            <a href="#faq">
+              <span data-lang="en">FAQ</span>
+              <span data-lang="el">Συχνές Ερωτήσεις</span>
+            </a>
+            <a href="#support">
+              <span data-lang="en">Support</span>
+              <span data-lang="el">Υποστήριξη</span>
+            </a>
+            <a href="privacy.html">
+              <span data-lang="en">Privacy Policy</span>
+              <span data-lang="el">Πολιτική Απορρήτου</span>
+            </a>
+          </nav>
+
+          <div class="header-controls">
+            <button id="langToggle" type="button">ΕΛ</button>
+            <button id="themeToggle" type="button" aria-label="Toggle theme">
+              <svg
+                class="icon-sun"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path
+                  d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+                />
+              </svg>
+              <svg
+                class="icon-moon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
     </header>
@@ -520,6 +536,9 @@
     <script>
       const root = document.documentElement
       const langBtn = document.getElementById('langToggle')
+      const themeBtn = document.getElementById('themeToggle')
+      const menuToggle = document.getElementById('menuToggle')
+      const navMenu = document.getElementById('navMenu')
 
       function updateScreenshots() {
         const lang = document.body.classList.contains('lang-el') ? 'el' : 'en'
@@ -539,7 +558,7 @@
       function setLang(lang, save = false) {
         document.body.classList.toggle('lang-el', lang === 'el')
         document.documentElement.lang = lang
-        langBtn.textContent = lang === 'el' ? 'EN' : 'ΕΛ'
+        if (langBtn) langBtn.textContent = lang === 'el' ? 'EN' : 'ΕΛ'
         if (save) localStorage.setItem('dtscan-site-lang', lang)
       }
 
@@ -556,18 +575,49 @@
       setLang(savedLang)
       updateScreenshots()
 
-      document.getElementById('themeToggle').addEventListener('click', () => {
-        setTheme(
-          root.getAttribute('data-theme') === 'light' ? 'dark' : 'light',
-          true,
-        )
-        updateScreenshots()
-      })
+      let themeTimer
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          root.classList.add('theme-transition')
+          clearTimeout(themeTimer)
 
-      langBtn.addEventListener('click', () => {
-        setLang(document.body.classList.contains('lang-el') ? 'en' : 'el', true)
-        updateScreenshots()
-      })
+          setTheme(
+            root.getAttribute('data-theme') === 'light' ? 'dark' : 'light',
+            true,
+          )
+          updateScreenshots()
+
+          themeTimer = setTimeout(() => {
+            root.classList.remove('theme-transition')
+          }, 300)
+        })
+      }
+
+      if (langBtn) {
+        langBtn.addEventListener('click', () => {
+          setLang(
+            document.body.classList.contains('lang-el') ? 'en' : 'el',
+            true,
+          )
+          updateScreenshots()
+        })
+      }
+
+      if (menuToggle && navMenu) {
+        menuToggle.addEventListener('click', () => {
+          const isOpen = navMenu.classList.toggle('open')
+          menuToggle.textContent = isOpen ? '✕' : '☰'
+          menuToggle.setAttribute('aria-expanded', String(isOpen))
+        })
+
+        navMenu.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            navMenu.classList.remove('open')
+            menuToggle.textContent = '☰'
+            menuToggle.setAttribute('aria-expanded', 'false')
+          })
+        })
+      }
     </script>
   </body>
 </html>
