@@ -155,9 +155,8 @@
         <div class="shots">
           <figure class="shot">
             <img
-              src="assets/screenshot-search-en.png"
-              data-src-en="assets/screenshot-search-en.png"
-              data-src-el="assets/screenshot-search-el.png"
+              src="assets/screenshot-search-en-dark.png"
+              data-shot="search"
               data-alt-en="dtscan Search mode"
               data-alt-el="dtscan — Λειτουργία Αναζήτησης"
               alt="dtscan Search mode"
@@ -175,9 +174,8 @@
           </figure>
           <figure class="shot">
             <img
-              src="assets/screenshot-duplicates-en.png"
-              data-src-en="assets/screenshot-duplicates-en.png"
-              data-src-el="assets/screenshot-duplicates-el.png"
+              src="assets/screenshot-duplicates-en-dark.png"
+              data-shot="duplicates"
               data-alt-en="dtscan Duplicates mode"
               data-alt-el="dtscan — Λειτουργία Διπλότυπων"
               alt="dtscan Duplicates mode"
@@ -521,40 +519,55 @@
 
     <script>
       const root = document.documentElement
+      const langBtn = document.getElementById('langToggle')
+
+      function updateScreenshots() {
+        const lang = document.body.classList.contains('lang-el') ? 'el' : 'en'
+        const theme =
+          root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'
+        document.querySelectorAll('img[data-shot]').forEach((img) => {
+          img.src = `assets/screenshot-${img.dataset.shot}-${lang}-${theme}.png`
+          img.alt = lang === 'el' ? img.dataset.altEl : img.dataset.altEn
+        })
+      }
+
+      function setTheme(theme, save = false) {
+        root.setAttribute('data-theme', theme)
+        if (save) localStorage.setItem('dtscan-site-theme', theme)
+      }
+
+      function setLang(lang, save = false) {
+        document.body.classList.toggle('lang-el', lang === 'el')
+        document.documentElement.lang = lang
+        langBtn.textContent = lang === 'el' ? 'EN' : 'ΕΛ'
+        if (save) localStorage.setItem('dtscan-site-lang', lang)
+      }
+
       const savedTheme = localStorage.getItem('dtscan-site-theme')
       const systemTheme = window.matchMedia('(prefers-color-scheme: light)')
         .matches
         ? 'light'
         : 'dark'
-      root.setAttribute('data-theme', savedTheme || systemTheme)
+      setTheme(savedTheme || systemTheme)
 
-      document.getElementById('themeToggle').addEventListener('click', () => {
-        const next =
-          root.getAttribute('data-theme') === 'light' ? 'dark' : 'light'
-        root.setAttribute('data-theme', next)
-        localStorage.setItem('dtscan-site-theme', next)
-      })
-
-      const langBtn = document.getElementById('langToggle')
-      function setLang(lang) {
-        document.body.classList.toggle('lang-el', lang === 'el')
-        document.documentElement.lang = lang
-        langBtn.textContent = lang === 'el' ? 'EN' : 'ΕΛ'
-        document
-          .querySelectorAll('img[data-src-en][data-src-el]')
-          .forEach((img) => {
-            img.src = lang === 'el' ? img.dataset.srcEl : img.dataset.srcEn
-            img.alt = lang === 'el' ? img.dataset.altEl : img.dataset.altEn
-          })
-        localStorage.setItem('dtscan-site-lang', lang)
-      }
       const savedLang =
         localStorage.getItem('dtscan-site-lang') ||
         (navigator.language.startsWith('el') ? 'el' : 'en')
       setLang(savedLang)
-      langBtn.addEventListener('click', () =>
-        setLang(document.body.classList.contains('lang-el') ? 'en' : 'el'),
-      )
+      updateScreenshots()
+
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        setTheme(
+          root.getAttribute('data-theme') === 'light' ? 'dark' : 'light',
+          true,
+        )
+        updateScreenshots()
+      })
+
+      langBtn.addEventListener('click', () => {
+        setLang(document.body.classList.contains('lang-el') ? 'en' : 'el', true)
+        updateScreenshots()
+      })
     </script>
   </body>
 </html>
