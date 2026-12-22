@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      dtscan — Fast, Offline File Search &amp; Duplicate Finder for Windows
+    </title>
+    <meta
+      name="description"
+      content="dtscan is a free, 100% offline Windows file search and duplicate finder powered by a native Rust engine."
+    />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <a class="brand" href="index.html">
+          <span class="brand-icon">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M 2,6.5 V 2 H 6.5 M 17.5,2 H 22 V 6.5 M 22,17.5 V 22 H 17.5 M 6.5,22 H 2 V 17.5
+                     M 10.5,6.8 H 7.2 L 4.3,12 L 7.2,17.2 H 10.5
+                     M 13.5,6.8 H 16.8 L 19.7,12 L 16.8,17.2 H 13.5"
+                stroke="#3B82F6"
+                stroke-width="2"
+                stroke-linejoin="miter"
+                stroke-linecap="square"
+              />
+              <polygon points="12,6.2 15.1,12 12,17.8 8.9,12" fill="#10B981" />
+            </svg>
+          </span>
+          <span>dtscan</span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="#features"
+            ><span data-lang="en">Features</span
+            ><span data-lang="el">Χαρακτηριστικά</span></a
+          >
+          <a href="#faq"
+            ><span data-lang="en">FAQ</span
+            ><span data-lang="el">Συχνές Ερωτήσεις</span></a
+          >
+          <a href="#support"
+            ><span data-lang="en">Support</span
+            ><span data-lang="el">Υποστήριξη</span></a
+          >
+          <a href="privacy.html"
+            ><span data-lang="en">Privacy Policy</span
+            ><span data-lang="el">Πολιτική Απορρήτου</span></a
+          >
+        </nav>
+
+        <div class="controls">
+          <button class="pill-btn" id="langToggle" type="button">ΕΛ</button>
+          <button
+            class="pill-btn"
+            id="themeToggle"
+            type="button"
+            aria-label="Toggle theme"
+          >
+            ☀ / ☾
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Hero -->
+      <div class="hero">
+        <div class="hero-mark">
+          <svg
+            width="32"
+            height="32"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M 2,6.5 V 2 H 6.5 M 17.5,2 H 22 V 6.5 M 22,17.5 V 22 H 17.5 M 6.5,22 H 2 V 17.5
+                   M 10.5,6.8 H 7.2 L 4.3,12 L 7.2,17.2 H 10.5
+                   M 13.5,6.8 H 16.8 L 19.7,12 L 16.8,17.2 H 13.5"
+              stroke="#3B82F6"
+              stroke-width="2"
+              stroke-linejoin="miter"
+              stroke-linecap="square"
+            />
+            <polygon points="12,6.2 15.1,12 12,17.8 8.9,12" fill="#10B981" />
+          </svg>
+        </div>
+        <br />
+        <div class="badge">
+          <span data-lang="en">100% Free · 100% Offline · Zero Telemetry</span>
+          <span data-lang="el"
+            >100% Δωρεάν · 100% Offline · Χωρίς Τηλεμετρία</span
+          >
+        </div>
+
+        <h1>
+          <span data-lang="en"
+            >Fast file search &amp; duplicate cleanup for Windows.</span
+          >
+          <span data-lang="el"
+            >Ταχύτατη αναζήτηση αρχείων &amp; εντοπισμός διπλότυπων για
+            Windows.</span
+          >
+        </h1>
+
+        <p>
+          <span data-lang="en"
+            >Powered by a native Rust engine with BLAKE3 content verification,
+            NTFS hardlink awareness, and safe Windows Recycle Bin deletion. Your
+            files never leave your computer.</span
+          >
+          <span data-lang="el"
+            >Με μηχανή σε native Rust, επαλήθευση περιεχομένου BLAKE3,
+            αναγνώριση NTFS hardlinks και ασφαλή διαγραφή στον Κάδο Ανακύκλωσης
+            των Windows. Τα αρχεία σας δεν φεύγουν ποτέ από τον υπολογιστή
+            σας.</span
+          >
+        </p>
+
+        <div class="cta-row">
+          <!-- Replace #support with your Microsoft Store URL once published -->
+          <a class="btn btn-primary" href="#support">
+            <span data-lang="en">Get on Microsoft Store</span>
+            <span data-lang="el">Λήψη από το Microsoft Store</span>
+          </a>
+          <a
+            class="btn btn-secondary"
+            href="https://github.com/vagbar/dtscan-site/issues"
+            target="_blank"
+            rel="noopener"
+          >
+            <span data-lang="en">Report an Issue</span>
+            <span data-lang="el">Αναφορά Προβλήματος</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Screenshots -->
+      <section id="screenshots">
+        <h2>
+          <span data-lang="en">Interface Preview</span>
+          <span data-lang="el">Προεπισκόπηση Εφαρμογής</span>
+        </h2>
+        <div class="shots">
+          <figure class="shot">
+            <img
+              src="assets/screenshot-search-en.png"
+              data-src-en="assets/screenshot-search-en.png"
+              data-src-el="assets/screenshot-search-el.png"
+              data-alt-en="dtscan Search mode"
+              data-alt-el="dtscan — Λειτουργία Αναζήτησης"
+              alt="dtscan Search mode"
+            />
+            <figcaption>
+              <span data-lang="en"
+                >Search Mode — instant parallel scanning with category presets
+                and size filters.</span
+              >
+              <span data-lang="el"
+                >Λειτουργία Αναζήτησης — παράλληλη σάρωση με έτοιμα φίλτρα
+                κατηγοριών και μεγέθους.</span
+              >
+            </figcaption>
+          </figure>
+          <figure class="shot">
+            <img
+              src="assets/screenshot-duplicates-en.png"
+              data-src-en="assets/screenshot-duplicates-en.png"
+              data-src-el="assets/screenshot-duplicates-el.png"
+              data-alt-en="dtscan Duplicates mode"
+              data-alt-el="dtscan — Λειτουργία Διπλότυπων"
+              alt="dtscan Duplicates mode"
+            />
+            <figcaption>
+              <span data-lang="en"
+                >Duplicates Mode — 4-stage BLAKE3 detection with smart Keep
+                Oldest / Newest / Shortest Path presets.</span
+              >
+              <span data-lang="el"
+                >Λειτουργία Διπλότυπων — ανίχνευση 4 σταδίων BLAKE3 με έξυπνες
+                επιλογές διατήρησης.</span
+              >
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section id="features">
+        <h2>
+          <span data-lang="en">Key Features</span>
+          <span data-lang="el">Βασικά Χαρακτηριστικά</span>
+        </h2>
+        <div class="features-grid">
+          <div class="card">
+            <span class="tag tag-blue">Search</span>
+            <h3>
+              <span data-lang="en">Native Rust Speed</span>
+              <span data-lang="el">Ταχύτητα Native Rust</span>
+            </h3>
+            <p>
+              <span data-lang="en"
+                >Parallel directory traversal with filename, extension, and size
+                filters, category presets, and optional dev-noise skipping
+                (<code>.git</code>, <code>node_modules</code>).</span
+              >
+              <span data-lang="el"
+                >Παράλληλη σάρωση φακέλων με φίλτρα ονόματος, επέκτασης και
+                μεγέθους, έτοιμες κατηγορίες και παράλειψη φακέλων ανάπτυξης
+                (<code>.git</code>, <code>node_modules</code>).</span
+              >
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="tag tag-green">Duplicates</span>
+            <h3>
+              <span data-lang="en">4-Stage BLAKE3 Verification</span>
+              <span data-lang="el">Επαλήθευση BLAKE3 4 Σταδίων</span>
+            </h3>
+            <p>
+              <span data-lang="en"
+                >Filters by exact byte size, collapses NTFS hardlinks, samples
+                partial windows, and confirms byte-for-byte matches with BLAKE3
+                without wasting disk I/O.</span
+              >
+              <span data-lang="el"
+                >Ομαδοποιεί κατά μέγεθος, αναγνωρίζει NTFS hardlinks, ελέγχει
+                μερικά δείγματα και επιβεβαιώνει πανομοιότυπα αρχεία με
+                BLAKE3.</span
+              >
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="tag tag-green">Multi-Folder</span>
+            <h3>
+              <span data-lang="en">Cross-Folder Comparison</span>
+              <span data-lang="el">Σύγκριση Πολλαπλών Φακέλων</span>
+            </h3>
+            <p>
+              <span data-lang="en"
+                >Scan two or more folders together with automatic nested-path
+                pruning and a <em>Cross-folder only</em> mode to compare backups
+                against your main drive.</span
+              >
+              <span data-lang="el"
+                >Σαρώστε δύο ή περισσότερους φακέλους μαζί με αυτόματη αφαίρεση
+                επικαλύψεων και επιλογή εντοπισμού μόνο μεταξύ διαφορετικών
+                φακέλων.</span
+              >
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="tag tag-green">Cleanup</span>
+            <h3>
+              <span data-lang="en">Smart Selection Presets</span>
+              <span data-lang="el">Έξυπνες Επιλογές Διατήρησης</span>
+            </h3>
+            <p>
+              <span data-lang="en"
+                >Auto-select redundant copies in one click while keeping the
+                Oldest, Newest, or Shortest Path file—backed by clear warnings
+                if all copies are selected.</span
+              >
+              <span data-lang="el"
+                >Επιλέξτε αυτόματα τα περιττά αντίγραφα με ένα κλικ διατηρώντας
+                το Παλαιότερο, το Νεότερο ή τη Συντομότερη διαδρομή, με
+                προειδοποίηση αν επιλεγούν όλα.</span
+              >
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="tag tag-blue">Safety</span>
+            <h3>
+              <span data-lang="en">Safe Recycle Bin Cleanup</span>
+              <span data-lang="el">Ασφαλής Κάδος Ανακύκλωσης</span>
+            </h3>
+            <p>
+              <span data-lang="en"
+                >Batched Windows Shell deletion with clear confirmation dialogs
+                and zero silent fallback to permanent deletion if a volume does
+                not support the Recycle Bin.</span
+              >
+              <span data-lang="el"
+                >Μαζική μεταφορά στον Κάδο Ανακύκλωσης με σαφείς επιβεβαιώσεις
+                και χωρίς σιωπηλή μόνιμη διαγραφή σε μη υποστηριζόμενους
+                δίσκους.</span
+              >
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="tag tag-blue">Privacy</span>
+            <h3>
+              <span data-lang="en">100% Offline &amp; Bilingual</span>
+              <span data-lang="el">100% Offline &amp; Δίγλωσσο</span>
+            </h3>
+            <p>
+              <span data-lang="en"
+                >Zero internet access, zero telemetry, zero ads. Includes native
+                Light &amp; Dark themes and instant English / Greek UI
+                switching.</span
+              >
+              <span data-lang="el"
+                >Χωρίς σύνδεση στο διαδίκτυο, τηλεμετρία ή διαφημίσεις. Διαθέτει
+                Φωτεινό/Σκοτεινό θέμα και άμεση εναλλαγή Αγγλικών /
+                Ελληνικών.</span
+              >
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq">
+        <h2>
+          <span data-lang="en">Frequently Asked Questions</span>
+          <span data-lang="el">Συχνές Ερωτήσεις</span>
+        </h2>
+
+        <details>
+          <summary>
+            <span data-lang="en"
+              >Does dtscan connect to the internet or collect any data?</span
+            >
+            <span data-lang="el"
+              >Συνδέεται το dtscan στο διαδίκτυο ή συλλέγει δεδομένα;</span
+            >
+          </summary>
+          <p>
+            <span data-lang="en"
+              >No. dtscan runs 100% locally on your Windows PC. It makes zero
+              network requests, contains no analytics or ads, and never uploads
+              filenames or file contents.</span
+            >
+            <span data-lang="el"
+              >Όχι. Το dtscan λειτουργεί 100% τοπικά στον υπολογιστή σας. Δεν
+              πραγματοποιεί καμία σύνδεση δικτύου, δεν περιέχει διαφημίσεις ή
+              τηλεμετρία και δεν στέλνει ποτέ δεδομένα.</span
+            >
+          </p>
+        </details>
+
+        <details>
+          <summary>
+            <span data-lang="en"
+              >How do Min Size and Max Size filters work?</span
+            >
+            <span data-lang="el"
+              >Πώς λειτουργούν τα φίλτρα Ελάχιστου και Μέγιστου μεγέθους;</span
+            >
+          </summary>
+          <p>
+            <span data-lang="en"
+              >Size filters use megabytes (MB, binary 1 MB = 1,048,576 bytes).
+              You can enter decimals such as <code>0.01</code> (~10 KB) to match
+              smaller files.</span
+            >
+            <span data-lang="el"
+              >Τα φίλτρα μεγέθους χρησιμοποιούν megabytes (MB, 1 MB = 1.048.576
+              bytes). Μπορείτε να εισάγετε δεκαδικούς αριθμούς όπως
+              <code>0.01</code> (~10 KB) για μικρότερα αρχεία.</span
+            >
+          </p>
+        </details>
+
+        <details>
+          <summary>
+            <span data-lang="en">Can I recover files deleted with dtscan?</span>
+            <span data-lang="el"
+              >Μπορώ να επαναφέρω αρχεία που διέγραψα με το dtscan;</span
+            >
+          </summary>
+          <p>
+            <span data-lang="en"
+              >Yes, when using the default "Move to Recycle Bin" action, files
+              can be restored normally from the Windows Recycle Bin. Permanent
+              deletion only happens if you explicitly choose Permanent Delete
+              (Shift+Delete) and confirm.</span
+            >
+            <span data-lang="el"
+              >Ναι, με την προεπιλεγμένη επιλογή «Μεταφορά στον Κάδο
+              Ανακύκλωσης» τα αρχεία επαναφέρονται κανονικά από τον Κάδο. Μόνιμη
+              διαγραφή γίνεται μόνο αν επιλέξετε ρητά Μόνιμη Διαγραφή
+              (Shift+Delete) και επιβεβαιώσετε.</span
+            >
+          </p>
+        </details>
+
+        <details>
+          <summary>
+            <span data-lang="en"
+              >Why does dtscan skip some NTFS hardlinks as "not wasted
+              space"?</span
+            >
+            <span data-lang="el"
+              >Γιατί το dtscan δεν υπολογίζει τα NTFS hardlinks ως χαμένο
+              χώρο;</span
+            >
+          </summary>
+          <p>
+            <span data-lang="en"
+              >NTFS hardlinks point to the same physical file on disk and do not
+              take up extra storage. dtscan automatically collapses hardlinks so
+              it never misreports them as duplicate copies.</span
+            >
+            <span data-lang="el"
+              >Τα NTFS hardlinks δείχνουν στο ίδιο φυσικό αρχείο στον δίσκο και
+              δεν καταναλώνουν επιπλέον χώρο. Το dtscan τα αναγνωρίζει αυτόματα
+              ώστε να μην τα εμφανίζει λανθασμένα ως διπλότυπα.</span
+            >
+          </p>
+        </details>
+      </section>
+
+      <!-- Support -->
+      <section id="support">
+        <h2>
+          <span data-lang="en">Support &amp; Bug Reports</span>
+          <span data-lang="el">Υποστήριξη &amp; Αναφορά Σφαλμάτων</span>
+        </h2>
+        <div class="grid">
+          <div class="card">
+            <h3>
+              <span data-lang="en">GitHub Issues (Public)</span
+              ><span data-lang="el">GitHub Issues (Δημόσιο)</span>
+            </h3>
+            <p style="margin-bottom: 14px">
+              <span data-lang="en"
+                >Found a bug or have a feature request? Open an issue on GitHub
+                so others can track the fix. Please avoid posting personal file
+                paths.</span
+              >
+              <span data-lang="el"
+                >Βρήκατε κάποιο σφάλμα ή έχετε πρόταση βελτίωσης; Ανοίξτε ένα
+                issue στο GitHub. Παρακαλούμε αποφύγετε να δημοσιεύετε
+                προσωπικές διαδρομές αρχείων.</span
+              >
+            </p>
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/vagbar/dtscan-site/issues/new/choose"
+              target="_blank"
+              rel="noopener"
+            >
+              <span data-lang="en">Open a GitHub Issue</span>
+              <span data-lang="el">Άνοιγμα Issue στο GitHub</span>
+            </a>
+          </div>
+
+          <div class="card">
+            <h3>
+              <span data-lang="en">Email Support</span
+              ><span data-lang="el">Υποστήριξη μέσω Email</span>
+            </h3>
+            <p style="margin-bottom: 14px">
+              <span data-lang="en"
+                >Don't use GitHub or need to share details privately? Send a
+                message with your dtscan version and Windows version.</span
+              >
+              <span data-lang="el"
+                >Δεν έχετε λογαριασμό GitHub ή θέλετε να στείλετε μήνυμα
+                ιδιωτικά; Στείλτε email αναφέροντας την έκδοση του dtscan και
+                των Windows.</span
+              >
+            </p>
+            <a
+              class="btn btn-secondary"
+              href="mailto:app.dtscan@outlook.com?subject=dtscan%20Support"
+            >
+              app.dtscan@outlook.com
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-row">
+        <span>© 2026 dtscan · Freeware · Windows 10/11 (x64)</span>
+        <div class="footer-links">
+          <a
+            href="https://www.linkedin.com/in/evangelos-bardis-57328186/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"
+              />
+            </svg>
+            <span>Evangelos Bardis</span>
+          </a>
+          <a href="privacy.html">
+            <span data-lang="en">Privacy Policy</span>
+            <span data-lang="el">Πολιτική Απορρήτου</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const root = document.documentElement
+      const savedTheme = localStorage.getItem('dtscan-site-theme')
+      const systemTheme = window.matchMedia('(prefers-color-scheme: light)')
+        .matches
+        ? 'light'
+        : 'dark'
+      root.setAttribute('data-theme', savedTheme || systemTheme)
+
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        const next =
+          root.getAttribute('data-theme') === 'light' ? 'dark' : 'light'
+        root.setAttribute('data-theme', next)
+        localStorage.setItem('dtscan-site-theme', next)
+      })
+
+      const langBtn = document.getElementById('langToggle')
+      function setLang(lang) {
+        document.body.classList.toggle('lang-el', lang === 'el')
+        document.documentElement.lang = lang
+        langBtn.textContent = lang === 'el' ? 'EN' : 'ΕΛ'
+        document
+          .querySelectorAll('img[data-src-en][data-src-el]')
+          .forEach((img) => {
+            img.src = lang === 'el' ? img.dataset.srcEl : img.dataset.srcEn
+            img.alt = lang === 'el' ? img.dataset.altEl : img.dataset.altEn
+          })
+        localStorage.setItem('dtscan-site-lang', lang)
+      }
+      const savedLang =
+        localStorage.getItem('dtscan-site-lang') ||
+        (navigator.language.startsWith('el') ? 'el' : 'en')
+      setLang(savedLang)
+      langBtn.addEventListener('click', () =>
+        setLang(document.body.classList.contains('lang-el') ? 'en' : 'el'),
+      )
+    </script>
+  </body>
+</html>
