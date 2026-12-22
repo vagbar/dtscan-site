@@ -671,3 +671,41 @@ img[data-shot].is-swapping {
     transition: none !important;
   }
 }
+
+details summary {
+  position: relative;
+  display: block;
+  list-style: none;
+  padding: 18px 52px 18px 20px; /* Reserves a fixed right lane for the + */
+  cursor: pointer;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+details summary::after {
+  content: '+';
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  float: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--muted);
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+
+details[open] summary::after {
+  content: '−';
+  color: var(--accent, #2171c7);
+}
